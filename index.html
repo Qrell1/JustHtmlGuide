@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Гайд по вёрстке сайтов | Современные стандарты 2026</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <!-- Highlight.js для подсветки синтаксиса -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/atom-one-dark.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+    <script>hljs.highlightAll();</script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+            background: #0a0c10;
+            color: #e4e6eb;
+            line-height: 1.5;
+            scroll-behavior: smooth;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 32px;
+        }
+
+        /* header */
+        .header {
+            background: rgba(10, 12, 16, 0.95);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        .header-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            padding: 18px 0;
+            gap: 20px;
+        }
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            letter-spacing: -0.3px;
+            background: linear-gradient(135deg, #a0c4ff, #6b9eff);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+        .nav-links {
+            display: flex;
+            gap: 28px;
+            flex-wrap: wrap;
+        }
+        .nav-links a {
+            text-decoration: none;
+            font-weight: 500;
+            color: #a0b3cc;
+            transition: 0.2s;
+            font-size: 0.95rem;
+        }
+        .nav-links a:hover {
+            color: #6b9eff;
+        }
+
+        /* hero */
+        .hero {
+            padding: 64px 0 48px;
+            text-align: center;
+        }
+        .hero h1 {
+            font-size: 3rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #e4e6eb, #a0c4ff);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            letter-spacing: -0.02em;
+            margin-bottom: 20px;
+        }
+        .hero p {
+            font-size: 1.2rem;
+            color: #9aaec9;
+            max-width: 780px;
+            margin: 0 auto;
+        }
+        .hero-badge {
+            background: rgba(107, 158, 255, 0.12);
+            display: inline-block;
+            padding: 6px 14px;
+            border-radius: 40px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: #6b9eff;
+            margin-bottom: 24px;
+            border: 1px solid rgba(107, 158, 255, 0.2);
+        }
+
+        /* секции и карточки */
+        .section {
+            margin: 64px 0;
+        }
+        .section-title {
+            font-size: 1.9rem;
+            font-weight: 700;
+            margin-bottom: 32px;
+            color: #e4e6eb;
+            letter-spacing: -0.01em;
+        }
+        .grid-2cols {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 32px;
+            margin-top: 16px;
+        }
+        .card {
+            background: #12161c;
+            border-radius: 24px;
+            padding: 28px;
+            box-shadow: 0 12px 28px -8px rgba(0, 0, 0, 0.4);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        .card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 20px 32px -12px rgba(0, 0, 0, 0.5);
+            border-color: rgba(107, 158, 255, 0.2);
+        }
+        .card h3 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 18px;
+            color: #cbd5e6;
+        }
+        .card p, .feature-list li {
+            color: #9aaec9;
+            font-size: 0.95rem;
+        }
+        .feature-list {
+            list-style: none;
+            margin-top: 18px;
+        }
+        .feature-list li {
+            margin-bottom: 14px;
+            display: flex;
+            gap: 12px;
+            align-items: flex-start;
+        }
+        .feature-list li strong {
+            color: #6b9eff;
+            font-weight: 600;
+        }
+        .list-marker {
+            width: 24px;
+            height: 24px;
+            background: rgba(107, 158, 255, 0.12);
+            border-radius: 12px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            color: #6b9eff;
+            flex-shrink: 0;
+            font-size: 0.8rem;
+            border: 1px solid rgba(107, 158, 255, 0.2);
+        }
+
+        /* стили для блоков кода с подсветкой */
+        pre {
+            margin: 20px 0;
+            border-radius: 16px;
+            overflow-x: auto;
+            background: #0a0c10 !important;
+        }
+        pre code {
+            font-family: 'JetBrains Mono', 'Fira Code', 'Cascadia Code', monospace;
+            font-size: 0.85rem;
+            line-height: 1.5;
+            padding: 1.25rem;
+            border-radius: 16px;
+        }
+        :not(pre) > code {
+            background: rgba(107, 158, 255, 0.15);
+            padding: 0.2rem 0.5rem;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            color: #6b9eff;
+            font-family: monospace;
+            border: 1px solid rgba(107, 158, 255, 0.2);
+        }
+        
+        .info-block {
+            background: #12161c;
+            border-radius: 24px;
+            padding: 28px 32px;
+            margin: 40px 0;
+            box-shadow: 0 8px 20px -6px rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        .two-column-layout {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 32px;
+            margin: 32px 0;
+        }
+        .col {
+            flex: 1;
+            min-width: 240px;
+        }
+        .btn-subtle {
+            display: inline-block;
+            background: rgba(107, 158, 255, 0.12);
+            color: #6b9eff;
+            padding: 10px 24px;
+            border-radius: 40px;
+            font-weight: 500;
+            text-decoration: none;
+            transition: 0.2s;
+            margin-top: 12px;
+            font-size: 0.9rem;
+            border: 1px solid rgba(107, 158, 255, 0.2);
+        }
+        .btn-subtle:hover {
+            background: rgba(107, 158, 255, 0.2);
+            border-color: rgba(107, 158, 255, 0.4);
+        }
+        footer {
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            padding: 40px 0;
+            margin-top: 64px;
+            text-align: center;
+            color: #6c7a8e;
+            font-size: 0.9rem;
+        }
+        
+        /* стили для списков */
+        ul, ol {
+            color: #9aaec9;
+        }
+        
+        /* кастомный скролл */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0a0c10;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #2c3540;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #3e4a5a;
+        }
+        
+        @media (max-width: 700px) {
+            .container {
+                padding: 0 24px;
+            }
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            .section-title {
+                font-size: 1.6rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<header class="header">
+    <div class="container header-inner">
+        <div class="logo">Гайд по созданию сайтов.</div>
+    </div>
+</header>
+
+<main>
+    <div class="container">
+        <div class="hero">
+            <div class="hero-badge">Актуальные стандарты 2026</div>
+            <h1>Как сверстать современный сайт</h1>
+            <p>Полное руководство по HTML, CSS, адаптивной вёрстке и современным подходам. Всё, что нужно для создания быстрых, доступных и красивых веб-страниц.</p>
+        </div>
+
+        <!-- Основы вёрстки -->
+        <div class="section" id="basics">
+            <h2 class="section-title">1. Фундамент: семантический HTML</h2>
+            <div class="grid-2cols">
+                <div class="card">
+                    <h3>Семантическая разметка</h3>
+                    <p>В 2026 году семантика влияет на SEO, доступность (a11y) и поддерживаемость кода. Используйте элементы по назначению.</p>
+                    <pre><code class="language-html">&lt;header&gt; — шапка сайта
+&lt;nav&gt; — навигация
+&lt;main&gt; — основной контент
+&lt;article&gt; — независимый блок
+&lt;section&gt; — логический раздел
+&lt;aside&gt; — дополнительная информация
+&lt;footer&gt; — подвал</code></pre>
+                </div>
+                <div class="card">
+                    <h3>Современные возможности HTML</h3>
+                    <p>Dialog, Popover API, lazy loading, атрибуты для форм и валидация без JS.</p>
+                    <pre><code class="language-html">&lt;img loading="lazy" src="photo.jpg" alt="описание"&gt;
+&lt;dialog id="modal"&gt; ... &lt;/dialog&gt;
+&lt;button popovertarget="menu"&gt;Открыть&lt;/button&gt;</code></pre>
+                </div>
+            </div>
+            <div class="info-block">
+                <h3 style="margin-bottom: 12px; font-weight: 600;">Структура базового шаблона</h3>
+                <pre><code class="language-html">&lt;!DOCTYPE html&gt;
+&lt;html lang="ru"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;Название проекта&lt;/title&gt;
+    &lt;meta name="description" content="Краткое описание"&gt;
+    &lt;link rel="stylesheet" href="styles.css"&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;header&gt;...&lt;/header&gt;
+    &lt;main&gt;
+        &lt;section&gt;...&lt;/section&gt;
+    &lt;/main&gt;
+    &lt;footer&gt;...&lt;/footer&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+            </div>
+        </div>
+
+        <!-- Современный CSS -->
+        <div class="section" id="modern">
+            <h2 class="section-title">2. CSS 2026: новые возможности и архитектура</h2>
+            <div class="grid-2cols">
+                <div class="card">
+                    <h3>CSS Grid + Subgrid</h3>
+                    <p>Гибкие сетки с subgrid для согласованных макетов. Больше не нужны сложные обёртки.</p>
+                    <pre><code class="language-css">.grid-parent {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: 1rem;
+}
+.child {
+    grid-column: span 4;
+    display: grid;
+    grid-template-rows: subgrid;
+}</code></pre>
+                </div>
+                <div class="card">
+                    <h3>Container queries</h3>
+                    <p>Адаптация компонентов на основе размера родителя, а не окна браузера.</p>
+                    <pre><code class="language-css">.card {
+    container-type: inline-size;
+}
+@container (min-width: 400px) {
+    .card h3 {
+        font-size: 1.8rem;
+    }
+}</code></pre>
+                </div>
+                <div class="card">
+                    <h3>Новые цветовые пространства</h3>
+                    <p>Используйте oklch(), lch(), color-mix() для более предсказуемых цветов.</p>
+                    <pre><code class="language-css">background: oklch(70% 0.15 250);
+color: color-mix(in oklch, blue, white 30%);</code></pre>
+                </div>
+                <div class="card">
+                    <h3>:has() родительский селектор</h3>
+                    <p>Выбирайте родителя по наличию потомка. Упрощает стилизацию форм и карточек.</p>
+                    <pre><code class="language-css">form:has(input:invalid) {
+    border-color: #d9534f;
+}
+.card:has(img) {
+    padding-top: 0;
+}</code></pre>
+                </div>
+            </div>
+        </div>
+
+        <!-- Адаптивность и производительность -->
+        <div class="section" id="responsive">
+            <h2 class="section-title">3. Адаптивность и производительность</h2>
+            <div class="two-column-layout">
+                <div class="col">
+                    <div class="card" style="height: 100%;">
+                        <h3>Mobile First подход</h3>
+                        <p>Начинайте стилизацию с мобильных устройств, затем расширяйте с помощью медиазапросов. Это улучшает производительность и читаемость кода.</p>
+                        <pre><code class="language-css">/* базовые стили для мобильных */
+.card {
+    padding: 1rem;
+}
+/* планшеты */
+@media (min-width: 768px) {
+    .card {
+        padding: 1.5rem;
+    }
+}
+/* десктоп */
+@media (min-width: 1024px) {
+    .grid {
+        display: grid;
+        grid-template-columns: repeat(3,1fr);
+    }
+}</code></pre>
+                    </div>
+                </div>
+                <div class="col">
+                    <div class="card" style="height: 100%;">
+                        <h3>Оптимизация загрузки</h3>
+                        <ul class="feature-list">
+                            <li><span class="list-marker">1</span> <strong>Адаптивные изображения:</strong> <code>&lt;picture&gt;</code> и <code>srcset</code> для разных разрешений.</li>
+                            <li><span class="list-marker">2</span> <strong>Ленивая загрузка</strong> для изображений и iframe.</li>
+                            <li><span class="list-marker">3</span> <strong>Минификация CSS/JS</strong> и использование современных форматов (webp, avif).</li>
+                            <li><span class="list-marker">4</span> <strong>CSS-переменные</strong> для единообразной тематизации.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="info-block">
+                <h3 style="margin-bottom: 12px; font-weight: 600;">Практический пример адаптивной сетки</h3>
+                <pre><code class="language-css">.responsive-layout {
+    display: grid;
+    gap: 1.5rem;
+    grid-template-columns: 1fr;
+}
+@media (min-width: 640px) {
+    .responsive-layout {
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    }
+}
+/* с использованием container queries для карточек */
+.card-item {
+    container-type: inline-size;
+}
+@container (min-width: 320px) {
+    .card-item .title {
+        font-size: 1.25rem;
+    }
+}</code></pre>
+            </div>
+        </div>
+
+        <!-- Инструменты и лучшие практики -->
+        <div class="section">
+            <h2 class="section-title">4. Инструменты и подходы современной вёрстки</h2>
+            <div class="grid-2cols">
+                <div class="card">
+                    <h3>Препроцессоры и сборка</h3>
+                    <p>PostCSS, Lightning CSS, Vite — ускоряют разработку и обеспечивают совместимость.</p>
+                    <ul class="feature-list" style="margin-top: 8px;">
+                        <li><span class="list-marker">→</span> CSS-модули для изоляции стилей.</li>
+                        <li><span class="list-marker">→</span> Автопрефиксер и поддержка современных фич.</li>
+                        <li><span class="list-marker">→</span> Интеграция с TypeScript для типобезопасной вёрстки.</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h3>Доступность (A11Y)</h3>
+                    <p>В 2026 году веб-стандарты требуют доступности для всех. Используйте ARIA-атрибуты и семантику.</p>
+                    <pre><code class="language-html">&lt;button aria-label="Закрыть меню"&gt;✕&lt;/button&gt;
+&lt;nav aria-label="Основная навигация"&gt;...&lt;/nav&gt;
+&lt;img alt="описание изображения"&gt;
+/* фокус-стили */
+:focus-visible {
+    outline: 2px solid #6b9eff;
+    outline-offset: 2px;
+}</code></pre>
+                </div>
+                <div class="card">
+                    <h3>CSS-фреймворки vs кастом</h3>
+                    <p>Tailwind CSS остаётся популярным, но кастомный CSS с переменными даёт больше контроля. Выбирайте под задачи проекта.</p>
+                </div>
+                <div class="card">
+                    <h3>Проверка качества</h3>
+                    <p>Lighthouse, axe DevTools, валидатор W3C — обязательные этапы перед публикацией.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Деплой и хостинг -->
+        <div class="section" id="deploy">
+            <h2 class="section-title">5. Публикация и хостинг</h2>
+            <div class="two-column-layout">
+                <div class="col">
+                    <div class="card" style="height: 100%;">
+                        <h3>Бесплатные платформы</h3>
+                        <ul class="feature-list">
+                            <li><span class="list-marker">▹</span> <strong>Netlify</strong> — автоматический деплой из Git, формы, функции.</li>
+                            <li><span class="list-marker">▹</span> <strong>Vercel</strong> — отличная поддержка фронтенда и Edge Functions.</li>
+                            <li><span class="list-marker">▹</span> <strong>GitHub Pages</strong> — просто и надёжно для статических сайтов.</li>
+                            <li><span class="list-marker">▹</span> <strong>Cloudflare Pages</strong> — быстрая сеть доставки.</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col">
+                    <div class="card" style="height: 100%;">
+                        <h3>Собственный домен и HTTPS</h3>
+                        <p>Приобретите домен (например, на reg.ru, nic.ru) и подключите бесплатный SSL через Let's Encrypt. Современные хостинги предоставляют SSL автоматически.</p>
+                        <div style="margin-top: 16px;">
+                            <span class="btn-subtle" style="cursor:default;">Важно: после деплоя проверьте метатеги и robots.txt</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Практический пример: современный лендинг -->
+        <div class="section">
+            <h2 class="section-title">6. Готовый шаблон (пример современной вёрстки)</h2>
+            <div class="card">
+                <p>Ниже представлен компактный, но полноценный шаблон с использованием Grid, Container Queries, :has() и переменных. Вы можете взять его за основу.</p>
+                <pre><code class="language-html">&lt;!DOCTYPE html&gt;
+&lt;html lang="ru"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;Современный шаблон&lt;/title&gt;
+    &lt;style&gt;
+        :root {
+            --color-bg: #0a0c10;
+            --color-surface: #12161c;
+            --color-text: #e4e6eb;
+            --color-accent: #6b9eff;
+            --spacing: 1.5rem;
+        }
+        * { margin:0; padding:0; box-sizing:border-box; }
+        body {
+            background: var(--color-bg);
+            color: var(--color-text);
+            font-family: system-ui, 'Segoe UI', sans-serif;
+            line-height: 1.5;
+            padding: 2rem;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: var(--color-surface);
+            border-radius: 2rem;
+            padding: 2rem;
+            box-shadow: 0 12px 30px -12px rgba(0,0,0,0.5);
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+        .grid {
+            display: grid;
+            gap: 1.5rem;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            margin: 2rem 0;
+        }
+        .card-example {
+            container-type: inline-size;
+            background: rgba(107, 158, 255, 0.08);
+            border-radius: 1.5rem;
+            padding: 1.5rem;
+            border: 1px solid rgba(107, 158, 255, 0.1);
+        }
+        @container (min-width: 350px) {
+            .card-example h3 {
+                font-size: 1.5rem;
+            }
+        }
+        header, footer {
+            text-align: center;
+            padding: 1rem 0;
+        }
+        @media (max-width: 640px) {
+            body { padding: 1rem; }
+            .container { padding: 1.25rem; }
+        }
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;div class="container"&gt;
+        &lt;header&gt;&lt;h1&gt;Мой современный сайт&lt;/h1&gt;&lt;/header&gt;
+        &lt;div class="grid"&gt;
+            &lt;div class="card-example"&gt;&lt;h3&gt;Компонент 1&lt;/h3&gt;&lt;p&gt;Адаптив через container query.&lt;/p&gt;&lt;/div&gt;
+            &lt;div class="card-example"&gt;&lt;h3&gt;Компонент 2&lt;/h3&gt;&lt;p&gt;Гибкость и производительность.&lt;/p&gt;&lt;/div&gt;
+            &lt;div class="card-example"&gt;&lt;h3&gt;Компонент 3&lt;/h3&gt;&lt;p&gt;Современные CSS-возможности.&lt;/p&gt;&lt;/div&gt;
+        &lt;/div&gt;
+        &lt;footer&gt;© 2026 | Сделано по современным стандартам&lt;/footer&gt;
+    &lt;/div&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+                <p style="margin-top: 16px;">Этот шаблон демонстрирует адаптивность, CSS-переменные, контейнерные запросы и сетку. Вы можете расширять его под свои проекты.</p>
+            </div>
+        </div>
+
+        <div class="info-block" style="background: #12161c; text-align: center;">
+            <h3 style="margin-bottom: 12px; font-weight: 600;">Начните свой проект прямо сейчас</h3>
+            <p>Используйте изученные техники: семантическую разметку, CSS Grid, контейнерные запросы и инструменты автоматизации. Современная вёрстка — это доступность, скорость и отзывчивый дизайн.</p>
+            <a href="#basics" class="btn-subtle" style="margin-top: 20px; display: inline-block;">Вернуться к основам</a>
+        </div>
+    </div>
+</main>
+
+<footer>
+    <div class="container">
+        <p>Гайд по вёрстке сайтов — актуальные методы HTML/CSS 2026</p>
+        <p style="margin-top: 10px;">Все примеры соответствуют современным спецификациям. Используйте инструменты разработчика для тестирования.</p>
+    </div>
+</footer>
+
+<script>
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+            const href = this.getAttribute('href');
+            if (href === "#" || href === "") return;
+            const target = document.querySelector(href);
+            if (target) {
+                e.preventDefault();
+                target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        });
+    });
+    // повторная инициализация подсветки для динамических элементов
+    setTimeout(() => {
+        hljs.highlightAll();
+    }, 100);
+</script>
+</body>
+</html>
